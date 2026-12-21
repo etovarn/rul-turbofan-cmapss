@@ -1,0 +1,11 @@
+# Datos de C-MAPSS: se descargan de Kaggle (ver README)
+data/
+
+# Conjuntos preparados: los regenera 02_preparacion.ipynb
+resultados/train_*.csv
+resultados/test_*.csv
+resultados/rul_test_*.csv
+
+# Archivos temporales de Python y Jupyter
+__pycache__/
+.ipynb_checkpoints/

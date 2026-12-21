@@ -1,0 +1,35 @@
+# Entorno de Miniconda del TFM.
+# Creación: conda env create -f environment.yml
+# Solo se usa conda-forge (nodefaults evita los canales de Anaconda).
+# Solo se fija la versión de Python. El resolvedor de conda elige versiones
+# compatibles entre sí del resto de librerías. Las versiones instaladas se
+# exportan en environment.lock.yml.
+name: tfm-pdm
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  # Datos y cálculo
+  - numpy
+  - pandas
+  - scipy
+  # Gráficos
+  - matplotlib
+  - seaborn
+  # Análisis exploratorio (autocorrelación)
+  - statsmodels
+  # Aprendizaje automático: partición por motor, escalado, métricas e importancia por permutación
+  - scikit-learn
+  # Modelo de tipo ensemble
+  - lightgbm
+  # Aprendizaje profundo (red GRU con Keras). Versión para CPU: mismo hardware
+  # que LightGBM en la comparación del coste (PI2) y resultados más reproducibles.
+  - tensorflow=*=cpu*
+  - keras
+  # Medición de la memoria (profiler)
+  - psutil
+  # Notebooks y exportación a .html
+  - jupyterlab
+  - ipykernel
+  - nbconvert
