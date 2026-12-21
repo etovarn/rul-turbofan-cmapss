@@ -17,7 +17,7 @@ rul-turbofan-cmapss/
 │   ├── 03_modelado.ipynb      búsqueda de hiperparámetros y entrenamiento
 │   ├── 04_evaluacion.ipynb    evaluación con el conjunto de prueba e importancia
 │   ├── 05_impacto.ipynb       impacto de la mejora y regla de mantenimiento
-│   ├── 06_analisis_complementarios.ipynb   semillas e intervalos de confianza por bootstrap
+│   ├── 06_analisis_complementarios.ipynb   semillas, bootstrap, límite de la RUL, ablación, asimetría y tiempo de preparación
 │   └── pdm_utils.py           funciones comunes de los notebooks
 ├── resultados/            resultados intermedios, métricas y modelos entrenados
 ├── figuras/               figuras generadas por los notebooks
