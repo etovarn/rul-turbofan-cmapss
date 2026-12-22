@@ -14,9 +14,9 @@ rul-turbofan-cmapss/
 ├── notebooks/
 │   ├── 01_exploracion.ipynb   origen de los datos y análisis exploratorio
 │   ├── 02_preparacion.ipynb   limpieza, etiqueta RUL, escalado, folds y clustering
-│   ├── 03_modelado.ipynb      búsqueda de hiperparámetros y entrenamiento
-│   ├── 04_evaluacion.ipynb    evaluación con el conjunto de prueba e importancia
-│   ├── 05_impacto.ipynb       impacto de la mejora y regla de mantenimiento
+│   ├── 03_modelado.ipynb      búsqueda de hiperparámetros, entrenamiento y LightGBM cuantílico
+│   ├── 04_evaluacion.ipynb    evaluación con el conjunto de prueba, importancia e intervalos cuantílicos
+│   ├── 05_impacto.ipynb       impacto de la mejora y regla de mantenimiento, también con el percentil 5
 │   ├── 06_analisis_complementarios.ipynb   semillas, bootstrap, límite de la RUL, ablación, asimetría y tiempo de preparación
 │   └── pdm_utils.py           funciones comunes de los notebooks
 ├── resultados/            resultados intermedios, métricas y modelos entrenados
@@ -56,11 +56,11 @@ conda activate tfm-pdm
 Los notebooks se ejecutan en orden, desde la carpeta `notebooks/`. Cada uno lee los resultados del anterior desde `resultados/`.
 
 1. `01_exploracion.ipynb`
-2. `02_preparacion.ipynb`, que genera los conjuntos preparados (`resultados/train_*`, `test_*` y `rul_test_*`). No se incluyen en el repositorio y se generan en segundos.
-3. `03_modelado.ipynb`, que tarda más de dos horas en CPU, sobre todo por la búsqueda de hiperparámetros de la GRU.
+2. `02_preparacion.ipynb`
+3. `03_modelado.ipynb`
 4. `04_evaluacion.ipynb`
 5. `05_impacto.ipynb`
-6. `06_analisis_complementarios.ipynb`, que tarda unos 30 minutos en CPU, ya que vuelve a entrenar la GRU con cinco semillas.
+6. `06_analisis_complementarios.ipynb`
 
 Los modelos entrenados y los resultados de `03_modelado.ipynb` ya están en `resultados/`. Por tanto, para reproducir la evaluación basta con ejecutar `02_preparacion.ipynb` y después `04_evaluacion.ipynb`, `05_impacto.ipynb` y `06_analisis_complementarios.ipynb`.
 
