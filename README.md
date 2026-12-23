@@ -16,8 +16,8 @@ rul-turbofan-cmapss/
 │   ├── 02_preparacion.ipynb   limpieza, etiqueta RUL, escalado, folds y clustering
 │   ├── 03_modelado.ipynb      búsqueda de hiperparámetros, entrenamiento y LightGBM cuantílico
 │   ├── 04_evaluacion.ipynb    evaluación con el conjunto de prueba, importancia e intervalos cuantílicos
-│   ├── 05_impacto.ipynb       impacto de la mejora y regla de mantenimiento, también con el percentil 5
-│   ├── 06_analisis_complementarios.ipynb   semillas, bootstrap, límite de la RUL, tamaño de la ventana, ablación, modelos de referencia, asimetría y tiempo de preparación
+│   ├── 05_impacto.ipynb       impacto de la mejora, regla de mantenimiento, percentil 5, tiempo de preparación y costes
+│   ├── 06_analisis_complementarios.ipynb   semillas, bootstrap, límite de la RUL, tamaño de la ventana, ablación, modelos de referencia y asimetría
 │   └── pdm_utils.py           funciones comunes de los notebooks
 ├── resultados/            resultados intermedios, métricas y modelos entrenados
 ├── figuras/               figuras generadas por los notebooks
