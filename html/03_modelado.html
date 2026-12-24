@@ -7802,7 +7802,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="03.-Modelado">03. Modelado<a class="anchor-link" href="#03.-Modelado">¶</a></h1><p>Entrenamiento de los modelos de FD001 y FD003 con validación cruzada por motor. Se comparan dos modelos base, LightGBM y una red GRU, con los mismos folds y las mismas métricas. Los hiperparámetros se eligen solo con la validación cruzada, sin usar el conjunto de prueba. Los datos de entrada son los guardados en <code>02_preparacion.ipynb</code>.</p>
+<h1 id="03.-Modelado">03. Modelado<a class="anchor-link" href="#03.-Modelado">¶</a></h1><p>Entrenamiento de los modelos de FD001 y FD003 con validación cruzada por motor. Se comparan dos modelos base, LightGBM y una red GRU, con los mismos folds y las mismas métricas. Los hiperparámetros se eligen solo con la validación cruzada, sin usar el conjunto de prueba. Además, se estiman los percentiles 5, 50 y 95 de la RUL con LightGBM cuantílico. Por último, se comprueba si la parada temprana hace optimista el error de validación. Los datos de entrada son los guardados en <code>02_preparacion.ipynb</code>.</p>
 </div>
 </div>
 </div>
@@ -7811,7 +7811,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -7841,6 +7841,8 @@ a.anchor-link {
             <span class="p">)</span>
 <span class="n">MAX_TREES</span> <span class="o">=</span> <span class="mi">2000</span>
 <span class="n">LGBM_PATIENCE</span> <span class="o">=</span> <span class="mi">50</span>
+<span class="n">QUANTILES</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"q05"</span><span class="p">:</span> <span class="mf">0.05</span><span class="p">,</span> <span class="s2">"q50"</span><span class="p">:</span> <span class="mf">0.5</span><span class="p">,</span> <span class="s2">"q95"</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">}</span>  <span class="c1"># percentiles de LightGBM cuantílico</span>
+<span class="n">STOP_SHARE</span> <span class="o">=</span> <span class="mf">0.2</span>  <span class="c1"># motores de entrenamiento reservados para la parada temprana (sección 7)</span>
 
 <span class="c1"># GRU: rejilla de hiperparámetros y entrenamiento</span>
 <span class="n">GRU_PARAMS</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"units"</span><span class="p">,</span> <span class="s2">"n_layers"</span><span class="p">]</span>
@@ -7875,7 +7877,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">train</span> <span class="o">=</span> <span class="p">{}</span>
@@ -7933,7 +7935,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[2]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8041,7 +8043,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">oof</span> <span class="o">=</span> <span class="p">{}</span>  <span class="c1"># estimaciones de validación de cada ventana</span>
@@ -8083,7 +8085,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[7]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[3]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8178,7 +8180,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -8208,7 +8210,7 @@ a.anchor-link {
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[8]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[4]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8321,7 +8323,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -8381,7 +8383,7 @@ FD003 terminado
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">lgbm_summary</span> <span class="o">=</span> <span class="p">(</span>
@@ -8421,7 +8423,7 @@ FD003 terminado
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[10]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[6]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8476,7 +8478,7 @@ FD003 terminado
 <td>12.989</td>
 <td>1.042</td>
 <td>171.2</td>
-<td>0.287</td>
+<td>0.280</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">31</th>
@@ -8492,7 +8494,7 @@ FD003 terminado
 <td>13.117</td>
 <td>1.155</td>
 <td>121.4</td>
-<td>0.364</td>
+<td>0.361</td>
 </tr>
 <tr>
 <th>15</th>
@@ -8501,7 +8503,7 @@ FD003 terminado
 <td>13.172</td>
 <td>1.031</td>
 <td>80.0</td>
-<td>0.166</td>
+<td>0.162</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">31</th>
@@ -8517,7 +8519,7 @@ FD003 terminado
 <td>13.193</td>
 <td>1.121</td>
 <td>63.2</td>
-<td>0.244</td>
+<td>0.239</td>
 </tr>
 <tr>
 <th>15</th>
@@ -8535,14 +8537,14 @@ FD003 terminado
 <td>13.322</td>
 <td>1.302</td>
 <td>114.6</td>
-<td>0.598</td>
+<td>0.590</td>
 </tr>
 <tr>
 <th>20</th>
 <td>13.334</td>
 <td>1.281</td>
 <td>119.2</td>
-<td>0.651</td>
+<td>0.638</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">0.10</th>
@@ -8550,14 +8552,14 @@ FD003 terminado
 <td>13.445</td>
 <td>1.193</td>
 <td>55.2</td>
-<td>0.393</td>
+<td>0.460</td>
 </tr>
 <tr>
 <th>20</th>
 <td>13.474</td>
 <td>1.238</td>
 <td>59.4</td>
-<td>0.427</td>
+<td>0.419</td>
 </tr>
 <tr>
 <th rowspan="12" valign="top">FD003</th>
@@ -8567,14 +8569,14 @@ FD003 terminado
 <td>11.439</td>
 <td>1.857</td>
 <td>229.6</td>
-<td>0.366</td>
+<td>0.357</td>
 </tr>
 <tr>
 <th>50</th>
 <td>11.465</td>
 <td>1.864</td>
 <td>151.8</td>
-<td>0.271</td>
+<td>0.281</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">0.10</th>
@@ -8582,14 +8584,14 @@ FD003 terminado
 <td>11.551</td>
 <td>1.784</td>
 <td>90.8</td>
-<td>0.200</td>
+<td>0.196</td>
 </tr>
 <tr>
 <th>50</th>
 <td>11.554</td>
 <td>1.871</td>
 <td>106.0</td>
-<td>0.208</td>
+<td>0.214</td>
 </tr>
 <tr>
 <th rowspan="4" valign="top">31</th>
@@ -8598,7 +8600,7 @@ FD003 terminado
 <td>11.589</td>
 <td>1.824</td>
 <td>63.6</td>
-<td>0.273</td>
+<td>0.269</td>
 </tr>
 <tr>
 <th>0.05</th>
@@ -8606,7 +8608,7 @@ FD003 terminado
 <td>11.593</td>
 <td>1.849</td>
 <td>144.8</td>
-<td>0.445</td>
+<td>0.437</td>
 </tr>
 <tr>
 <th>0.10</th>
@@ -8614,7 +8616,7 @@ FD003 terminado
 <td>11.627</td>
 <td>1.887</td>
 <td>93.8</td>
-<td>0.335</td>
+<td>0.337</td>
 </tr>
 <tr>
 <th>0.05</th>
@@ -8622,7 +8624,7 @@ FD003 terminado
 <td>11.642</td>
 <td>1.872</td>
 <td>135.6</td>
-<td>0.435</td>
+<td>0.428</td>
 </tr>
 <tr>
 <th rowspan="4" valign="top">63</th>
@@ -8631,14 +8633,14 @@ FD003 terminado
 <td>11.771</td>
 <td>1.846</td>
 <td>144.8</td>
-<td>0.811</td>
+<td>0.851</td>
 </tr>
 <tr>
 <th>50</th>
 <td>11.819</td>
 <td>1.769</td>
 <td>122.6</td>
-<td>0.694</td>
+<td>0.674</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">0.10</th>
@@ -8646,14 +8648,14 @@ FD003 terminado
 <td>11.910</td>
 <td>1.768</td>
 <td>71.2</td>
-<td>0.508</td>
+<td>0.502</td>
 </tr>
 <tr>
 <th>50</th>
 <td>11.977</td>
 <td>1.741</td>
 <td>57.0</td>
-<td>0.452</td>
+<td>0.433</td>
 </tr>
 </tbody>
 </table>
@@ -8696,7 +8698,7 @@ FD003 terminado
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">build_gru</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="n">n_layers</span><span class="p">):</span>
@@ -8748,7 +8750,7 @@ FD003 terminado
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -8786,68 +8788,68 @@ FD003 terminado
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>FD001 {'units': 32, 'n_layers': 1} fold 0 | RMSE 11.59 | mejor época 101 | s 58
-FD001 {'units': 32, 'n_layers': 1} fold 1 | RMSE 15.0 | mejor época 40 | s 27
-WARNING:tensorflow:5 out of the last 9 calls to &lt;function TensorFlowTrainer.make_predict_function.&lt;locals&gt;.one_step_on_data_distributed at 0x7306a79862a0&gt; triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
-WARNING:tensorflow:6 out of the last 12 calls to &lt;function TensorFlowTrainer.make_predict_function.&lt;locals&gt;.one_step_on_data_distributed at 0x7306a79862a0&gt; triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
-FD001 {'units': 32, 'n_layers': 1} fold 2 | RMSE 13.82 | mejor época 44 | s 29
-FD001 {'units': 32, 'n_layers': 1} fold 3 | RMSE 12.41 | mejor época 48 | s 31
-FD001 {'units': 32, 'n_layers': 1} fold 4 | RMSE 12.99 | mejor época 33 | s 23
-FD001 {'units': 32, 'n_layers': 2} fold 0 | RMSE 11.95 | mejor época 47 | s 57
-FD001 {'units': 32, 'n_layers': 2} fold 1 | RMSE 14.62 | mejor época 48 | s 57
-FD001 {'units': 32, 'n_layers': 2} fold 2 | RMSE 14.17 | mejor época 33 | s 44
-FD001 {'units': 32, 'n_layers': 2} fold 3 | RMSE 11.96 | mejor época 41 | s 51
-FD001 {'units': 32, 'n_layers': 2} fold 4 | RMSE 12.73 | mejor época 40 | s 50
-FD001 {'units': 64, 'n_layers': 1} fold 0 | RMSE 12.02 | mejor época 23 | s 30
+<pre>FD001 {'units': 32, 'n_layers': 1} fold 0 | RMSE 11.59 | mejor época 101 | s 57
+FD001 {'units': 32, 'n_layers': 1} fold 1 | RMSE 15.0 | mejor época 40 | s 26
+WARNING:tensorflow:5 out of the last 9 calls to &lt;function TensorFlowTrainer.make_predict_function.&lt;locals&gt;.one_step_on_data_distributed at 0x7ece6c16d4e0&gt; triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 12 calls to &lt;function TensorFlowTrainer.make_predict_function.&lt;locals&gt;.one_step_on_data_distributed at 0x7ece6c16d4e0&gt; triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+FD001 {'units': 32, 'n_layers': 1} fold 2 | RMSE 13.82 | mejor época 44 | s 28
+FD001 {'units': 32, 'n_layers': 1} fold 3 | RMSE 12.41 | mejor época 48 | s 30
+FD001 {'units': 32, 'n_layers': 1} fold 4 | RMSE 12.99 | mejor época 33 | s 22
+FD001 {'units': 32, 'n_layers': 2} fold 0 | RMSE 11.95 | mejor época 47 | s 54
+FD001 {'units': 32, 'n_layers': 2} fold 1 | RMSE 14.62 | mejor época 48 | s 55
+FD001 {'units': 32, 'n_layers': 2} fold 2 | RMSE 14.17 | mejor época 33 | s 42
+FD001 {'units': 32, 'n_layers': 2} fold 3 | RMSE 11.96 | mejor época 41 | s 49
+FD001 {'units': 32, 'n_layers': 2} fold 4 | RMSE 12.73 | mejor época 40 | s 48
+FD001 {'units': 64, 'n_layers': 1} fold 0 | RMSE 12.02 | mejor época 23 | s 32
 FD001 {'units': 64, 'n_layers': 1} fold 1 | RMSE 14.69 | mejor época 31 | s 39
 FD001 {'units': 64, 'n_layers': 1} fold 2 | RMSE 13.93 | mejor época 31 | s 39
 FD001 {'units': 64, 'n_layers': 1} fold 3 | RMSE 11.91 | mejor época 48 | s 55
 FD001 {'units': 64, 'n_layers': 1} fold 4 | RMSE 12.43 | mejor época 59 | s 64
-FD001 {'units': 64, 'n_layers': 2} fold 0 | RMSE 11.66 | mejor época 38 | s 87
+FD001 {'units': 64, 'n_layers': 2} fold 0 | RMSE 11.66 | mejor época 38 | s 84
 FD001 {'units': 64, 'n_layers': 2} fold 1 | RMSE 14.07 | mejor época 66 | s 131
 FD001 {'units': 64, 'n_layers': 2} fold 2 | RMSE 13.76 | mejor época 31 | s 72
-FD001 {'units': 64, 'n_layers': 2} fold 3 | RMSE 11.99 | mejor época 33 | s 75
+FD001 {'units': 64, 'n_layers': 2} fold 3 | RMSE 11.99 | mejor época 33 | s 76
 FD001 {'units': 64, 'n_layers': 2} fold 4 | RMSE 13.59 | mejor época 12 | s 39
-FD001 {'units': 128, 'n_layers': 1} fold 0 | RMSE 12.06 | mejor época 15 | s 55
-FD001 {'units': 128, 'n_layers': 1} fold 1 | RMSE 14.66 | mejor época 29 | s 84
-FD001 {'units': 128, 'n_layers': 1} fold 2 | RMSE 14.27 | mejor época 16 | s 57
-FD001 {'units': 128, 'n_layers': 1} fold 3 | RMSE 12.2 | mejor época 34 | s 97
-FD001 {'units': 128, 'n_layers': 1} fold 4 | RMSE 13.1 | mejor época 22 | s 70
-FD001 {'units': 128, 'n_layers': 2} fold 0 | RMSE 11.48 | mejor época 34 | s 201
-FD001 {'units': 128, 'n_layers': 2} fold 1 | RMSE 14.54 | mejor época 20 | s 131
-FD001 {'units': 128, 'n_layers': 2} fold 2 | RMSE 13.94 | mejor época 19 | s 124
-FD001 {'units': 128, 'n_layers': 2} fold 3 | RMSE 12.03 | mejor época 29 | s 166
-FD001 {'units': 128, 'n_layers': 2} fold 4 | RMSE 12.39 | mejor época 31 | s 173
+FD001 {'units': 128, 'n_layers': 1} fold 0 | RMSE 12.06 | mejor época 15 | s 53
+FD001 {'units': 128, 'n_layers': 1} fold 1 | RMSE 14.66 | mejor época 29 | s 83
+FD001 {'units': 128, 'n_layers': 1} fold 2 | RMSE 14.27 | mejor época 16 | s 55
+FD001 {'units': 128, 'n_layers': 1} fold 3 | RMSE 12.2 | mejor época 34 | s 92
+FD001 {'units': 128, 'n_layers': 1} fold 4 | RMSE 13.1 | mejor época 22 | s 68
+FD001 {'units': 128, 'n_layers': 2} fold 0 | RMSE 11.48 | mejor época 34 | s 189
+FD001 {'units': 128, 'n_layers': 2} fold 1 | RMSE 14.54 | mejor época 20 | s 129
+FD001 {'units': 128, 'n_layers': 2} fold 2 | RMSE 13.94 | mejor época 19 | s 125
+FD001 {'units': 128, 'n_layers': 2} fold 3 | RMSE 12.03 | mejor época 29 | s 168
+FD001 {'units': 128, 'n_layers': 2} fold 4 | RMSE 12.39 | mejor época 31 | s 175
 FD003 {'units': 32, 'n_layers': 1} fold 0 | RMSE 10.2 | mejor época 94 | s 65
 FD003 {'units': 32, 'n_layers': 1} fold 1 | RMSE 14.95 | mejor época 30 | s 25
-FD003 {'units': 32, 'n_layers': 1} fold 2 | RMSE 12.75 | mejor época 104 | s 69
+FD003 {'units': 32, 'n_layers': 1} fold 2 | RMSE 12.75 | mejor época 104 | s 70
 FD003 {'units': 32, 'n_layers': 1} fold 3 | RMSE 11.37 | mejor época 98 | s 68
-FD003 {'units': 32, 'n_layers': 1} fold 4 | RMSE 10.56 | mejor época 108 | s 72
-FD003 {'units': 32, 'n_layers': 2} fold 0 | RMSE 9.81 | mejor época 88 | s 112
+FD003 {'units': 32, 'n_layers': 1} fold 4 | RMSE 10.56 | mejor época 108 | s 74
+FD003 {'units': 32, 'n_layers': 2} fold 0 | RMSE 9.81 | mejor época 88 | s 114
 FD003 {'units': 32, 'n_layers': 2} fold 1 | RMSE 13.73 | mejor época 58 | s 77
-FD003 {'units': 32, 'n_layers': 2} fold 2 | RMSE 12.48 | mejor época 80 | s 101
-FD003 {'units': 32, 'n_layers': 2} fold 3 | RMSE 11.44 | mejor época 87 | s 112
-FD003 {'units': 32, 'n_layers': 2} fold 4 | RMSE 11.36 | mejor época 62 | s 83
-FD003 {'units': 64, 'n_layers': 1} fold 0 | RMSE 10.23 | mejor época 55 | s 74
+FD003 {'units': 32, 'n_layers': 2} fold 2 | RMSE 12.48 | mejor época 80 | s 102
+FD003 {'units': 32, 'n_layers': 2} fold 3 | RMSE 11.44 | mejor época 87 | s 113
+FD003 {'units': 32, 'n_layers': 2} fold 4 | RMSE 11.36 | mejor época 62 | s 84
+FD003 {'units': 64, 'n_layers': 1} fold 0 | RMSE 10.23 | mejor época 55 | s 75
 FD003 {'units': 64, 'n_layers': 1} fold 1 | RMSE 13.47 | mejor época 24 | s 39
-FD003 {'units': 64, 'n_layers': 1} fold 2 | RMSE 11.69 | mejor época 125 | s 152
+FD003 {'units': 64, 'n_layers': 1} fold 2 | RMSE 11.69 | mejor época 125 | s 146
 FD003 {'units': 64, 'n_layers': 1} fold 3 | RMSE 12.18 | mejor época 35 | s 52
-FD003 {'units': 64, 'n_layers': 1} fold 4 | RMSE 10.49 | mejor época 59 | s 79
-FD003 {'units': 64, 'n_layers': 2} fold 0 | RMSE 9.81 | mejor época 48 | s 124
-FD003 {'units': 64, 'n_layers': 2} fold 1 | RMSE 12.76 | mejor época 38 | s 101
-FD003 {'units': 64, 'n_layers': 2} fold 2 | RMSE 11.09 | mejor época 90 | s 208
-FD003 {'units': 64, 'n_layers': 2} fold 3 | RMSE 11.22 | mejor época 31 | s 88
-FD003 {'units': 64, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 35 | s 96
-FD003 {'units': 128, 'n_layers': 1} fold 0 | RMSE 9.42 | mejor época 57 | s 172
-FD003 {'units': 128, 'n_layers': 1} fold 1 | RMSE 13.3 | mejor época 27 | s 97
-FD003 {'units': 128, 'n_layers': 1} fold 2 | RMSE 11.55 | mejor época 59 | s 183
-FD003 {'units': 128, 'n_layers': 1} fold 3 | RMSE 10.12 | mejor época 41 | s 141
-FD003 {'units': 128, 'n_layers': 1} fold 4 | RMSE 10.08 | mejor época 65 | s 194
-FD003 {'units': 128, 'n_layers': 2} fold 0 | RMSE 10.09 | mejor época 26 | s 192
-FD003 {'units': 128, 'n_layers': 2} fold 1 | RMSE 12.68 | mejor época 33 | s 224
-FD003 {'units': 128, 'n_layers': 2} fold 2 | RMSE 11.16 | mejor época 56 | s 343
-FD003 {'units': 128, 'n_layers': 2} fold 3 | RMSE 10.11 | mejor época 32 | s 225
-FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 247
+FD003 {'units': 64, 'n_layers': 1} fold 4 | RMSE 10.49 | mejor época 59 | s 80
+FD003 {'units': 64, 'n_layers': 2} fold 0 | RMSE 9.81 | mejor época 48 | s 125
+FD003 {'units': 64, 'n_layers': 2} fold 1 | RMSE 12.76 | mejor época 38 | s 102
+FD003 {'units': 64, 'n_layers': 2} fold 2 | RMSE 11.09 | mejor época 90 | s 209
+FD003 {'units': 64, 'n_layers': 2} fold 3 | RMSE 11.22 | mejor época 31 | s 89
+FD003 {'units': 64, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 35 | s 97
+FD003 {'units': 128, 'n_layers': 1} fold 0 | RMSE 9.42 | mejor época 57 | s 168
+FD003 {'units': 128, 'n_layers': 1} fold 1 | RMSE 13.3 | mejor época 27 | s 95
+FD003 {'units': 128, 'n_layers': 1} fold 2 | RMSE 11.55 | mejor época 59 | s 175
+FD003 {'units': 128, 'n_layers': 1} fold 3 | RMSE 10.12 | mejor época 41 | s 133
+FD003 {'units': 128, 'n_layers': 1} fold 4 | RMSE 10.08 | mejor época 65 | s 195
+FD003 {'units': 128, 'n_layers': 2} fold 0 | RMSE 10.09 | mejor época 26 | s 190
+FD003 {'units': 128, 'n_layers': 2} fold 1 | RMSE 12.68 | mejor época 33 | s 223
+FD003 {'units': 128, 'n_layers': 2} fold 2 | RMSE 11.16 | mejor época 56 | s 342
+FD003 {'units': 128, 'n_layers': 2} fold 3 | RMSE 10.11 | mejor época 32 | s 224
+FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 245
 </pre>
 </div>
 </div>
@@ -8869,7 +8871,7 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">gru_summary</span> <span class="o">=</span> <span class="p">(</span>
@@ -8908,7 +8910,7 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 </div>
 </div>
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[9]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -8953,7 +8955,7 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <td>12.876</td>
 <td>1.304</td>
 <td>26.6</td>
-<td>159.084</td>
+<td>157.262</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">64</th>
@@ -8961,14 +8963,14 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <td>12.997</td>
 <td>1.247</td>
 <td>38.4</td>
-<td>45.314</td>
+<td>45.685</td>
 </tr>
 <tr>
 <th>2</th>
 <td>13.013</td>
 <td>1.105</td>
 <td>36.0</td>
-<td>80.667</td>
+<td>80.406</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">32</th>
@@ -8976,14 +8978,14 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <td>13.086</td>
 <td>1.247</td>
 <td>41.8</td>
-<td>51.946</td>
+<td>49.523</td>
 </tr>
 <tr>
 <th>1</th>
 <td>13.160</td>
 <td>1.313</td>
 <td>53.2</td>
-<td>33.900</td>
+<td>32.730</td>
 </tr>
 <tr>
 <th>128</th>
@@ -8991,7 +8993,7 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <td>13.256</td>
 <td>1.180</td>
 <td>23.2</td>
-<td>72.666</td>
+<td>70.311</td>
 </tr>
 <tr>
 <th rowspan="6" valign="top">FD003</th>
@@ -9000,14 +9002,14 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <td>10.854</td>
 <td>1.113</td>
 <td>36.6</td>
-<td>246.192</td>
+<td>244.718</td>
 </tr>
 <tr>
 <th>1</th>
 <td>10.896</td>
 <td>1.553</td>
 <td>49.8</td>
-<td>157.442</td>
+<td>153.292</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">64</th>
@@ -9015,14 +9017,14 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <td>11.021</td>
 <td>1.138</td>
 <td>48.4</td>
-<td>123.576</td>
+<td>124.336</td>
 </tr>
 <tr>
 <th>1</th>
 <td>11.613</td>
 <td>1.319</td>
 <td>59.6</td>
-<td>79.202</td>
+<td>78.397</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">32</th>
@@ -9030,14 +9032,14 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <td>11.763</td>
 <td>1.454</td>
 <td>75.0</td>
-<td>96.848</td>
+<td>98.000</td>
 </tr>
 <tr>
 <th>1</th>
 <td>11.965</td>
 <td>1.936</td>
 <td>86.8</td>
-<td>59.809</td>
+<td>60.498</td>
 </tr>
 </tbody>
 </table>
@@ -9079,7 +9081,7 @@ FD003 {'units': 128, 'n_layers': 2} fold 4 | RMSE 10.22 | mejor época 36 | s 24
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">MODELS_DIR</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -9141,7 +9143,7 @@ FD003 terminado
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -9166,7 +9168,7 @@ FD003 terminado
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[15]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[11]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9237,7 +9239,7 @@ FD003 terminado
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -9257,7 +9259,7 @@ FD003 terminado
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[12]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9385,7 +9387,7 @@ FD003 terminado
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">cost_rows</span> <span class="o">=</span> <span class="p">[]</span>
@@ -9429,7 +9431,7 @@ FD003 terminado
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[17]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[13]:</div>
 <div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
 <div>
 <style scoped="">
@@ -9464,24 +9466,24 @@ FD003 terminado
 <tr>
 <th rowspan="2" valign="top">FD001</th>
 <th>lgbm</th>
-<td>0.25</td>
-<td>17.86</td>
+<td>0.26</td>
+<td>9.42</td>
 </tr>
 <tr>
 <th>gru</th>
-<td>127.27</td>
-<td>167.64</td>
+<td>129.17</td>
+<td>139.98</td>
 </tr>
 <tr>
 <th rowspan="2" valign="top">FD003</th>
 <th>lgbm</th>
-<td>0.35</td>
-<td>1.20</td>
+<td>0.34</td>
+<td>0.95</td>
 </tr>
 <tr>
 <th>gru</th>
-<td>214.91</td>
-<td>55.53</td>
+<td>217.04</td>
+<td>48.43</td>
 </tr>
 </tbody>
 </table>
@@ -9504,6 +9506,767 @@ FD003 terminado
 <li>En validación, los dos modelos quedan casi empatados en FD001, mientras que en FD003 la GRU tiene un RMSE algo menor.</li>
 <li>N es parecido o mayor que en los modelos base, ya que cuenta cualquier sobrestimación, por pequeña que sea. El sesgo de los dos modelos, en cambio, es menor de un ciclo.</li>
 <li>El modelo final de LightGBM se entrena en menos de un segundo. El de la GRU tarda unos 2 min en FD001 y unos 3,5 min en FD003. La memoria medida es solo orientativa, ya que depende del estado del proceso.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc4c24fd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="6.-LightGBM-cuant%C3%ADlico">6. LightGBM cuantílico<a class="anchor-link" href="#6.-LightGBM-cuant%C3%ADlico">¶</a></h2><p>Además de la estimación puntual, se estiman los percentiles 5, 50 y 95 de la RUL con regresión cuantílica (Koenker y Bassett, 1978). Cada percentil es un modelo de LightGBM entrenado con la pérdida pinball (<code>objective="quantile"</code>), con los mismos hiperparámetros que el modelo puntual de cada subconjunto y sin una búsqueda propia. El intervalo entre los percentiles 5 y 95 tiene una cobertura nominal del 90 %, y el percentil 5 es una estimación conservadora de la RUL.</p>
+<h3 id="6.1.-Modelos-de-cada-fold">6.1. Modelos de cada fold<a class="anchor-link" href="#6.1.-Modelos-de-cada-fold">¶</a></h3><p>En cada fold, el número de árboles se fija con parada temprana sobre la validación, como en el modelo puntual, con la pérdida pinball del percentil como métrica. Los tres modelos son independientes, así que sus estimaciones pueden cruzarse (por ejemplo, el percentil 5 por encima del 50). Los cruces se cuentan en <code>04_evaluacion.ipynb</code> y no se corrigen.</p>
+<p>Las estimaciones de validación se guardan en <code>resultados/cv_quantiles_FD001.csv</code> y <code>resultados/cv_quantiles_FD003.csv</code>, y la pérdida y el número de árboles de cada fold, en <code>resultados/quantile_cv.csv</code>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=01d30728">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pinball</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">alpha</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Pérdida pinball media del percentil alpha."""</span>
+    <span class="n">diff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y_true</span><span class="p">)</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">y_pred</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">alpha</span> <span class="o">*</span> <span class="n">diff</span><span class="p">,</span> <span class="p">(</span><span class="n">alpha</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">diff</span><span class="p">)))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=66c49672">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">cv_quantiles</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">pu</span><span class="o">.</span><span class="n">SUBSETS</span><span class="p">:</span>
+    <span class="n">meta</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">windows</span><span class="p">[</span><span class="n">subset</span><span class="p">]</span>
+    <span class="n">lgbm_params</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">best_lgbm</span><span class="p">[</span><span class="n">subset</span><span class="p">][</span><span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">LGBM_PARAMS</span><span class="p">}</span>
+    <span class="n">pred</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[[</span><span class="s2">"unit"</span><span class="p">,</span> <span class="s2">"end_cycle"</span><span class="p">,</span> <span class="s2">"rul"</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="n">QUANTILES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">pred</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">FOLDS</span><span class="p">:</span>
+            <span class="n">is_val</span> <span class="o">=</span> <span class="n">pred</span><span class="p">[</span><span class="s2">"fold"</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span>
+            <span class="n">F_tr</span><span class="p">,</span> <span class="n">y_tr</span><span class="p">,</span> <span class="n">F_va</span><span class="p">,</span> <span class="n">y_va</span> <span class="o">=</span> <span class="n">lgbm_fold</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">LGBMRegressor</span><span class="p">(</span>
+                <span class="n">objective</span><span class="o">=</span><span class="s2">"quantile"</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span> <span class="n">n_estimators</span><span class="o">=</span><span class="n">MAX_TREES</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">pu</span><span class="o">.</span><span class="n">SEED</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">lgbm_params</span>
+            <span class="p">)</span>
+            <span class="k">with</span> <span class="n">pu</span><span class="o">.</span><span class="n">measure</span><span class="p">()</span> <span class="k">as</span> <span class="n">cost</span><span class="p">:</span>
+                <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+                    <span class="n">F_tr</span><span class="p">,</span>
+                    <span class="n">y_tr</span><span class="p">,</span>
+                    <span class="n">eval_X</span><span class="o">=</span><span class="n">F_va</span><span class="p">,</span>
+                    <span class="n">eval_y</span><span class="o">=</span><span class="n">y_va</span><span class="p">,</span>
+                    <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">lgb</span><span class="o">.</span><span class="n">early_stopping</span><span class="p">(</span><span class="n">LGBM_PATIENCE</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)],</span>
+                <span class="p">)</span>
+            <span class="n">pred</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">is_val</span><span class="p">,</span> <span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">F_va</span><span class="p">)</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"subset"</span><span class="p">:</span> <span class="n">subset</span><span class="p">,</span>
+                    <span class="s2">"quantile"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+                    <span class="s2">"fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span>
+                    <span class="s2">"pinball"</span><span class="p">:</span> <span class="n">pinball</span><span class="p">(</span><span class="n">y_va</span><span class="p">,</span> <span class="n">pred</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">is_val</span><span class="p">,</span> <span class="n">name</span><span class="p">],</span> <span class="n">alpha</span><span class="p">),</span>
+                    <span class="s2">"n_trees"</span><span class="p">:</span> <span class="n">model</span><span class="o">.</span><span class="n">best_iteration_</span><span class="p">,</span>
+                    <span class="s2">"time_s"</span><span class="p">:</span> <span class="n">cost</span><span class="p">[</span><span class="s2">"time_s"</span><span class="p">],</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+    <span class="n">pred</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">pu</span><span class="o">.</span><span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"cv_quantiles_</span><span class="si">{</span><span class="n">subset</span><span class="si">}</span><span class="s2">.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">cv_quantiles</span><span class="p">[</span><span class="n">subset</span><span class="p">]</span> <span class="o">=</span> <span class="n">pred</span>
+
+<span class="n">quantile_cv</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+<span class="n">quantile_cv</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">pu</span><span class="o">.</span><span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"quantile_cv.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0fcc5225">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Pérdida pinball media entre folds y número de árboles de la parada temprana (media, mínimo y máximo) de cada percentil.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b9be44f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="p">(</span>
+    <span class="n">quantile_cv</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"subset"</span><span class="p">,</span> <span class="s2">"quantile"</span><span class="p">])</span>
+    <span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="n">pinball_mean</span><span class="o">=</span><span class="p">(</span><span class="s2">"pinball"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">n_trees_mean</span><span class="o">=</span><span class="p">(</span><span class="s2">"n_trees"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">n_trees_min</span><span class="o">=</span><span class="p">(</span><span class="s2">"n_trees"</span><span class="p">,</span> <span class="s2">"min"</span><span class="p">),</span>
+        <span class="n">n_trees_max</span><span class="o">=</span><span class="p">(</span><span class="s2">"n_trees"</span><span class="p">,</span> <span class="s2">"max"</span><span class="p">),</span>
+        <span class="n">time_s</span><span class="o">=</span><span class="p">(</span><span class="s2">"time_s"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th></th>
+<th>pinball_mean</th>
+<th>n_trees_mean</th>
+<th>n_trees_min</th>
+<th>n_trees_max</th>
+<th>time_s</th>
+</tr>
+<tr>
+<th>subset</th>
+<th>quantile</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="3" valign="top">FD001</th>
+<th>q05</th>
+<td>1.36</td>
+<td>252.8</td>
+<td>133</td>
+<td>388</td>
+<td>0.39</td>
+</tr>
+<tr>
+<th>q50</th>
+<td>4.80</td>
+<td>291.6</td>
+<td>188</td>
+<td>450</td>
+<td>0.47</td>
+</tr>
+<tr>
+<th>q95</th>
+<td>2.14</td>
+<td>159.0</td>
+<td>1</td>
+<td>639</td>
+<td>0.12</td>
+</tr>
+<tr>
+<th rowspan="3" valign="top">FD003</th>
+<th>q05</th>
+<td>1.08</td>
+<td>297.6</td>
+<td>179</td>
+<td>459</td>
+<td>0.48</td>
+</tr>
+<tr>
+<th>q50</th>
+<td>3.55</td>
+<td>382.4</td>
+<td>198</td>
+<td>665</td>
+<td>0.63</td>
+</tr>
+<tr>
+<th>q95</th>
+<td>1.73</td>
+<td>45.4</td>
+<td>1</td>
+<td>150</td>
+<td>0.10</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a00494a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="6.2.-Modelos-finales">6.2. Modelos finales<a class="anchor-link" href="#6.2.-Modelos-finales">¶</a></h3><p>Cada percentil se vuelve a entrenar con los 100 motores del conjunto de entrenamiento. El número de árboles es la media de los valores de la parada temprana en los 5 folds. Los modelos se guardan en <code>resultados/modelos/</code> (<code>lgbm_q05_FD001.txt</code>, etc.).</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e54ba1f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">n_trees_quantile</span> <span class="o">=</span> <span class="n">quantile_cv</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"subset"</span><span class="p">,</span> <span class="s2">"quantile"</span><span class="p">])[</span><span class="s2">"n_trees"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">()</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">subset</span> <span class="ow">in</span> <span class="n">pu</span><span class="o">.</span><span class="n">SUBSETS</span><span class="p">:</span>
+    <span class="n">meta</span><span class="p">,</span> <span class="n">features</span> <span class="o">=</span> <span class="n">windows</span><span class="p">[</span><span class="n">subset</span><span class="p">]</span>
+    <span class="n">lgbm_params</span> <span class="o">=</span> <span class="p">{</span><span class="n">p</span><span class="p">:</span> <span class="n">best_lgbm</span><span class="p">[</span><span class="n">subset</span><span class="p">][</span><span class="n">p</span><span class="p">]</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">LGBM_PARAMS</span><span class="p">}</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="n">QUANTILES</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">LGBMRegressor</span><span class="p">(</span>
+            <span class="n">objective</span><span class="o">=</span><span class="s2">"quantile"</span><span class="p">,</span>
+            <span class="n">alpha</span><span class="o">=</span><span class="n">alpha</span><span class="p">,</span>
+            <span class="n">n_estimators</span><span class="o">=</span><span class="nb">int</span><span class="p">(</span><span class="n">n_trees_quantile</span><span class="p">[(</span><span class="n">subset</span><span class="p">,</span> <span class="n">name</span><span class="p">)]),</span>
+            <span class="n">random_state</span><span class="o">=</span><span class="n">pu</span><span class="o">.</span><span class="n">SEED</span><span class="p">,</span>
+            <span class="n">verbose</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span>
+            <span class="o">**</span><span class="n">lgbm_params</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"rul"</span><span class="p">])</span>
+        <span class="n">model</span><span class="o">.</span><span class="n">booster_</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">MODELS_DIR</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"lgbm_</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_</span><span class="si">{</span><span class="n">subset</span><span class="si">}</span><span class="s2">.txt"</span><span class="p">))</span>
+
+<span class="n">n_trees_quantile</span><span class="o">.</span><span class="n">unstack</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[17]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th>quantile</th>
+<th>q05</th>
+<th>q50</th>
+<th>q95</th>
+</tr>
+<tr>
+<th>subset</th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th>FD001</th>
+<td>253</td>
+<td>292</td>
+<td>159</td>
+</tr>
+<tr>
+<th>FD003</th>
+<td>298</td>
+<td>382</td>
+<td>45</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2924275c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Conclusiones (6)</strong></p>
+<ul>
+<li>Los percentiles 5 y 50 se entrenan con normalidad en todos los folds, con unos 250 a 380 árboles de media.</li>
+<li>El percentil 95, en cambio, no mejora su valor inicial en 6 de los 10 folds. Ese valor es el percentil 95 de la etiqueta, que coincide con el límite de 125 ciclos, ya que un 30 % de las ventanas de FD001 y un 43 % de las de FD003 tienen ese valor.</li>
+<li>En los dos modelos finales, entrenados con todos los motores, el percentil 95 no se aparta del valor inicial y vale 125 ciclos en todas las ventanas.</li>
+<li>Como los árboles añadidos apenas cambian la pérdida del percentil 95, su número de árboles puede variar entre ejecuciones sin que cambien sus estimaciones.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a2d2f08">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="7.-Comprobaci%C3%B3n-de-la-parada-temprana">7. Comprobación de la parada temprana<a class="anchor-link" href="#7.-Comprobaci%C3%B3n-de-la-parada-temprana">¶</a></h2><p>En las secciones 3 a 6, la parada temprana usa el mismo fold de validación con el que se calcula el error, así que este error puede ser algo optimista. Para medirlo, en cada fold se reservan el 20 % de los motores de entrenamiento (16 de 80), elegidos al azar con la semilla <code>pu.SEED + k</code>. Con los hiperparámetros ya elegidos, cada modelo se entrena en dos pasos:</p>
+<ol>
+<li>Se entrena con los otros 64 motores y se detiene con los 16 reservados. Así se obtiene el número de árboles o de épocas sin usar el fold de validación.</li>
+<li>Se vuelve a entrenar con los 80 motores y ese número fijo, igual que los modelos finales, y se evalúa en el fold de validación.</li>
+</ol>
+<p>Así, frente al procedimiento de las secciones 3 a 6 solo cambia cómo se elige el número de árboles o de épocas. La comprobación incluye LightGBM, la GRU y los tres percentiles de LightGBM cuantílico. Los hiperparámetros no se vuelven a buscar, de modo que no se mide el efecto de haberlos elegido con el mismo fold.</p>
+<p>Para no repetir la búsqueda, los hiperparámetros elegidos y los resultados del procedimiento actual se leen de los archivos guardados. La sección necesita solo las celdas de configuración, de datos de cada fold y de funciones de la GRU, y la función <code>pinball</code>. Los resultados se guardan en <code>resultados/early_stopping_check.csv</code>, con una fila por subconjunto, modelo y fold:</p>
+<ul>
+<li><code>n_iter_same</code> y <code>n_iter_reserved</code>: árboles o épocas con el fold de validación y con los motores reservados.</li>
+<li><code>metric</code>: RMSE en LightGBM y en la GRU, y pérdida pinball en los percentiles.</li>
+<li><code>same</code>: la métrica de validación con el procedimiento actual.</li>
+<li><code>reserved</code>: la del modelo entrenado con 64 motores (paso 1).</li>
+<li><code>refit</code>: la del modelo entrenado de nuevo con los 80 motores (paso 2).</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ca862998">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">best_params</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">pu</span><span class="o">.</span><span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"best_params.csv"</span><span class="p">)</span>
+<span class="n">lgbm_search</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">pu</span><span class="o">.</span><span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"lgbm_search.csv"</span><span class="p">)</span>
+<span class="n">gru_search</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">pu</span><span class="o">.</span><span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"gru_search.csv"</span><span class="p">)</span>
+<span class="n">quantile_cv</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">pu</span><span class="o">.</span><span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"quantile_cv.csv"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chosen_params</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Hiperparámetros elegidos de un modelo, leídos de best_params.csv."""</span>
+    <span class="n">part</span> <span class="o">=</span> <span class="n">best_params</span><span class="p">[(</span><span class="n">best_params</span><span class="p">[</span><span class="s2">"subset"</span><span class="p">]</span> <span class="o">==</span> <span class="n">subset</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">best_params</span><span class="p">[</span><span class="s2">"model"</span><span class="p">]</span> <span class="o">==</span> <span class="n">model</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">part</span><span class="p">[</span><span class="s2">"parameter"</span><span class="p">],</span> <span class="n">part</span><span class="p">[</span><span class="s2">"value"</span><span class="p">]))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">same_results</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="n">model</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Iteraciones (n_iter) y métrica de validación (value) de cada fold con el procedimiento actual."""</span>
+    <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s2">"lgbm"</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">chosen_params</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="s2">"lgbm"</span><span class="p">)</span>
+        <span class="n">part</span> <span class="o">=</span> <span class="n">lgbm_search</span><span class="p">[</span>
+            <span class="p">(</span><span class="n">lgbm_search</span><span class="p">[</span><span class="s2">"subset"</span><span class="p">]</span> <span class="o">==</span> <span class="n">subset</span><span class="p">)</span>
+            <span class="o">&amp;</span> <span class="p">(</span><span class="n">lgbm_search</span><span class="p">[</span><span class="s2">"num_leaves"</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">[</span><span class="s2">"num_leaves"</span><span class="p">])</span>
+            <span class="o">&amp;</span> <span class="p">(</span><span class="n">lgbm_search</span><span class="p">[</span><span class="s2">"learning_rate"</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">[</span><span class="s2">"learning_rate"</span><span class="p">])</span>
+            <span class="o">&amp;</span> <span class="p">(</span><span class="n">lgbm_search</span><span class="p">[</span><span class="s2">"min_child_samples"</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">[</span><span class="s2">"min_child_samples"</span><span class="p">])</span>
+        <span class="p">]</span>
+        <span class="k">return</span> <span class="n">part</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"fold"</span><span class="p">)[[</span><span class="s2">"n_trees"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_axis</span><span class="p">([</span><span class="s2">"n_iter"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">model</span> <span class="o">==</span> <span class="s2">"gru"</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">chosen_params</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="s2">"gru"</span><span class="p">)</span>
+        <span class="n">part</span> <span class="o">=</span> <span class="n">gru_search</span><span class="p">[(</span><span class="n">gru_search</span><span class="p">[</span><span class="s2">"subset"</span><span class="p">]</span> <span class="o">==</span> <span class="n">subset</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">gru_search</span><span class="p">[</span><span class="s2">"units"</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">[</span><span class="s2">"units"</span><span class="p">])</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">gru_search</span><span class="p">[</span><span class="s2">"n_layers"</span><span class="p">]</span> <span class="o">==</span> <span class="n">p</span><span class="p">[</span><span class="s2">"n_layers"</span><span class="p">])]</span>
+        <span class="k">return</span> <span class="n">part</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"fold"</span><span class="p">)[[</span><span class="s2">"epochs"</span><span class="p">,</span> <span class="s2">"rmse"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_axis</span><span class="p">([</span><span class="s2">"n_iter"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">part</span> <span class="o">=</span> <span class="n">quantile_cv</span><span class="p">[(</span><span class="n">quantile_cv</span><span class="p">[</span><span class="s2">"subset"</span><span class="p">]</span> <span class="o">==</span> <span class="n">subset</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">quantile_cv</span><span class="p">[</span><span class="s2">"quantile"</span><span class="p">]</span> <span class="o">==</span> <span class="n">model</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">part</span><span class="o">.</span><span class="n">set_index</span><span class="p">(</span><span class="s2">"fold"</span><span class="p">)[[</span><span class="s2">"n_trees"</span><span class="p">,</span> <span class="s2">"pinball"</span><span class="p">]]</span><span class="o">.</span><span class="n">set_axis</span><span class="p">([</span><span class="s2">"n_iter"</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">],</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reserved_units</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Motores de entrenamiento de la vuelta k reservados para la parada temprana."""</span>
+    <span class="n">units</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">df</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"fold"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">())</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="n">pu</span><span class="o">.</span><span class="n">SEED</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">rng</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">units</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="nb">round</span><span class="p">(</span><span class="n">STOP_SHARE</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">units</span><span class="p">)),</span> <span class="n">replace</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6745e34c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">subset</span><span class="p">,</span> <span class="n">df</span> <span class="ow">in</span> <span class="n">train</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+    <span class="n">meta</span><span class="p">,</span> <span class="n">features</span> <span class="o">=</span> <span class="n">windows</span><span class="p">[</span><span class="n">subset</span><span class="p">]</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">chosen_params</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="s2">"lgbm"</span><span class="p">)</span>
+    <span class="n">lgbm_params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"num_leaves"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"num_leaves"</span><span class="p">]),</span> <span class="s2">"learning_rate"</span><span class="p">:</span> <span class="n">p</span><span class="p">[</span><span class="s2">"learning_rate"</span><span class="p">],</span> <span class="s2">"min_child_samples"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"min_child_samples"</span><span class="p">])}</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">chosen_params</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="s2">"gru"</span><span class="p">)</span>
+    <span class="n">units</span><span class="p">,</span> <span class="n">n_layers</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"units"</span><span class="p">]),</span> <span class="nb">int</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="s2">"n_layers"</span><span class="p">])</span>
+    <span class="c1"># LightGBM puntual y cuantílico: (nombre, argumentos del objetivo)</span>
+    <span class="n">lgbm_models</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"lgbm"</span><span class="p">,</span> <span class="p">{})]</span> <span class="o">+</span> <span class="p">[(</span><span class="n">name</span><span class="p">,</span> <span class="p">{</span><span class="s2">"objective"</span><span class="p">:</span> <span class="s2">"quantile"</span><span class="p">,</span> <span class="s2">"alpha"</span><span class="p">:</span> <span class="n">alpha</span><span class="p">})</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">alpha</span> <span class="ow">in</span> <span class="n">QUANTILES</span><span class="o">.</span><span class="n">items</span><span class="p">()]</span>
+
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">FOLDS</span><span class="p">:</span>
+        <span class="n">stop_units</span> <span class="o">=</span> <span class="n">reserved_units</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+        <span class="n">is_val</span> <span class="o">=</span> <span class="p">(</span><span class="n">meta</span><span class="p">[</span><span class="s2">"fold"</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">is_stop</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">stop_units</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">is_fit</span> <span class="o">=</span> <span class="o">~</span><span class="n">is_val</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">is_stop</span>
+        <span class="n">y</span> <span class="o">=</span> <span class="n">meta</span><span class="p">[</span><span class="s2">"rul"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">objective</span> <span class="ow">in</span> <span class="n">lgbm_models</span><span class="p">:</span>
+            <span class="n">same</span> <span class="o">=</span> <span class="n">same_results</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
+            <span class="c1"># Paso 1: 64 motores, parada temprana con los reservados</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">LGBMRegressor</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="n">MAX_TREES</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">pu</span><span class="o">.</span><span class="n">SEED</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">lgbm_params</span><span class="p">)</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span>
+                <span class="n">features</span><span class="p">[</span><span class="n">is_fit</span><span class="p">],</span>
+                <span class="n">y</span><span class="p">[</span><span class="n">is_fit</span><span class="p">],</span>
+                <span class="n">eval_X</span><span class="o">=</span><span class="n">features</span><span class="p">[</span><span class="n">is_stop</span><span class="p">],</span>
+                <span class="n">eval_y</span><span class="o">=</span><span class="n">y</span><span class="p">[</span><span class="n">is_stop</span><span class="p">],</span>
+                <span class="n">callbacks</span><span class="o">=</span><span class="p">[</span><span class="n">lgb</span><span class="o">.</span><span class="n">early_stopping</span><span class="p">(</span><span class="n">LGBM_PATIENCE</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">)],</span>
+            <span class="p">)</span>
+            <span class="n">n_iter</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">best_iteration_</span>
+            <span class="n">pred_reserved</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">features</span><span class="p">[</span><span class="n">is_val</span><span class="p">])</span>
+            <span class="c1"># Paso 2: 80 motores y número fijo de árboles</span>
+            <span class="n">model</span> <span class="o">=</span> <span class="n">lgb</span><span class="o">.</span><span class="n">LGBMRegressor</span><span class="p">(</span><span class="n">n_estimators</span><span class="o">=</span><span class="n">n_iter</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="n">pu</span><span class="o">.</span><span class="n">SEED</span><span class="p">,</span> <span class="n">verbose</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="o">**</span><span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">lgbm_params</span><span class="p">)</span>
+            <span class="n">model</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">features</span><span class="p">[</span><span class="o">~</span><span class="n">is_val</span><span class="p">],</span> <span class="n">y</span><span class="p">[</span><span class="o">~</span><span class="n">is_val</span><span class="p">])</span>
+            <span class="n">pred_refit</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">features</span><span class="p">[</span><span class="n">is_val</span><span class="p">])</span>
+
+            <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"lgbm"</span><span class="p">:</span>
+                <span class="n">metric</span> <span class="o">=</span> <span class="s2">"rmse"</span>
+                <span class="n">reserved</span> <span class="o">=</span> <span class="n">pu</span><span class="o">.</span><span class="n">rul_metrics</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">is_val</span><span class="p">],</span> <span class="n">pred_reserved</span><span class="p">)[</span><span class="s2">"rmse"</span><span class="p">]</span>
+                <span class="n">refit</span> <span class="o">=</span> <span class="n">pu</span><span class="o">.</span><span class="n">rul_metrics</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">is_val</span><span class="p">],</span> <span class="n">pred_refit</span><span class="p">)[</span><span class="s2">"rmse"</span><span class="p">]</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">metric</span> <span class="o">=</span> <span class="s2">"pinball"</span>
+                <span class="n">reserved</span> <span class="o">=</span> <span class="n">pinball</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">is_val</span><span class="p">],</span> <span class="n">pred_reserved</span><span class="p">,</span> <span class="n">QUANTILES</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+                <span class="n">refit</span> <span class="o">=</span> <span class="n">pinball</span><span class="p">(</span><span class="n">y</span><span class="p">[</span><span class="n">is_val</span><span class="p">],</span> <span class="n">pred_refit</span><span class="p">,</span> <span class="n">QUANTILES</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                <span class="p">{</span>
+                    <span class="s2">"subset"</span><span class="p">:</span> <span class="n">subset</span><span class="p">,</span>
+                    <span class="s2">"model"</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span>
+                    <span class="s2">"fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span>
+                    <span class="s2">"n_iter_same"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">same</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"n_iter"</span><span class="p">]),</span>
+                    <span class="s2">"n_iter_reserved"</span><span class="p">:</span> <span class="n">n_iter</span><span class="p">,</span>
+                    <span class="s2">"metric"</span><span class="p">:</span> <span class="n">metric</span><span class="p">,</span>
+                    <span class="s2">"same"</span><span class="p">:</span> <span class="n">same</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">],</span>
+                    <span class="s2">"reserved"</span><span class="p">:</span> <span class="n">reserved</span><span class="p">,</span>
+                    <span class="s2">"refit"</span><span class="p">:</span> <span class="n">refit</span><span class="p">,</span>
+                <span class="p">}</span>
+            <span class="p">)</span>
+
+        <span class="c1"># GRU. Paso 1: escalado y entrenamiento con 64 motores, parada temprana con los reservados</span>
+        <span class="n">is_stop_engine</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="s2">"unit"</span><span class="p">]</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">stop_units</span><span class="p">)</span>
+        <span class="n">_</span><span class="p">,</span> <span class="n">fit_part</span><span class="p">,</span> <span class="n">stop_part</span><span class="p">,</span> <span class="n">val_part</span> <span class="o">=</span> <span class="n">pu</span><span class="o">.</span><span class="n">minmax_scale</span><span class="p">(</span>
+            <span class="n">df</span><span class="p">[(</span><span class="n">df</span><span class="p">[</span><span class="s2">"fold"</span><span class="p">]</span> <span class="o">!=</span> <span class="n">k</span><span class="p">)</span> <span class="o">&amp;</span> <span class="o">~</span><span class="n">is_stop_engine</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="n">is_stop_engine</span><span class="p">],</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"fold"</span><span class="p">]</span> <span class="o">==</span> <span class="n">k</span><span class="p">]</span>
+        <span class="p">)</span>
+        <span class="n">X_fit</span><span class="p">,</span> <span class="n">meta_fit</span> <span class="o">=</span> <span class="n">pu</span><span class="o">.</span><span class="n">make_windows</span><span class="p">(</span><span class="n">fit_part</span><span class="p">)</span>
+        <span class="n">X_stop</span><span class="p">,</span> <span class="n">meta_stop</span> <span class="o">=</span> <span class="n">pu</span><span class="o">.</span><span class="n">make_windows</span><span class="p">(</span><span class="n">stop_part</span><span class="p">)</span>
+        <span class="n">X_va</span><span class="p">,</span> <span class="n">meta_va</span> <span class="o">=</span> <span class="n">pu</span><span class="o">.</span><span class="n">make_windows</span><span class="p">(</span><span class="n">val_part</span><span class="p">)</span>
+        <span class="n">model</span><span class="p">,</span> <span class="n">history</span> <span class="o">=</span> <span class="n">fit_gru</span><span class="p">(</span>
+            <span class="n">X_fit</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">),</span> <span class="n">meta_fit</span><span class="p">[</span><span class="s2">"rul"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">units</span><span class="p">,</span> <span class="n">n_layers</span><span class="p">,</span> <span class="n">MAX_EPOCHS</span><span class="p">,</span>
+            <span class="n">X_stop</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">),</span> <span class="n">meta_stop</span><span class="p">[</span><span class="s2">"rul"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span>
+        <span class="p">)</span>
+        <span class="n">n_epochs</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmin</span><span class="p">(</span><span class="n">history</span><span class="o">.</span><span class="n">history</span><span class="p">[</span><span class="s2">"val_loss"</span><span class="p">]))</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">reserved</span> <span class="o">=</span> <span class="n">pu</span><span class="o">.</span><span class="n">rul_metrics</span><span class="p">(</span><span class="n">meta_va</span><span class="p">[</span><span class="s2">"rul"</span><span class="p">],</span> <span class="n">predict_gru</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">X_va</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"float32"</span><span class="p">)))[</span><span class="s2">"rmse"</span><span class="p">]</span>
+        <span class="c1"># Paso 2: 80 motores, con el escalado de la sección 1, y número fijo de épocas</span>
+        <span class="n">X_tr</span><span class="p">,</span> <span class="n">y_tr</span><span class="p">,</span> <span class="n">X_va</span><span class="p">,</span> <span class="n">y_va</span> <span class="o">=</span> <span class="n">gru_data</span><span class="p">[</span><span class="n">subset</span><span class="p">][</span><span class="n">k</span><span class="p">]</span>
+        <span class="n">model</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fit_gru</span><span class="p">(</span><span class="n">X_tr</span><span class="p">,</span> <span class="n">y_tr</span><span class="p">,</span> <span class="n">units</span><span class="p">,</span> <span class="n">n_layers</span><span class="p">,</span> <span class="n">n_epochs</span><span class="p">)</span>
+        <span class="n">refit</span> <span class="o">=</span> <span class="n">pu</span><span class="o">.</span><span class="n">rul_metrics</span><span class="p">(</span><span class="n">y_va</span><span class="p">,</span> <span class="n">predict_gru</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">X_va</span><span class="p">))[</span><span class="s2">"rmse"</span><span class="p">]</span>
+        <span class="n">same</span> <span class="o">=</span> <span class="n">same_results</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="s2">"gru"</span><span class="p">)</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+            <span class="p">{</span>
+                <span class="s2">"subset"</span><span class="p">:</span> <span class="n">subset</span><span class="p">,</span>
+                <span class="s2">"model"</span><span class="p">:</span> <span class="s2">"gru"</span><span class="p">,</span>
+                <span class="s2">"fold"</span><span class="p">:</span> <span class="n">k</span><span class="p">,</span>
+                <span class="s2">"n_iter_same"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">same</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"n_iter"</span><span class="p">]),</span>
+                <span class="s2">"n_iter_reserved"</span><span class="p">:</span> <span class="n">n_epochs</span><span class="p">,</span>
+                <span class="s2">"metric"</span><span class="p">:</span> <span class="s2">"rmse"</span><span class="p">,</span>
+                <span class="s2">"same"</span><span class="p">:</span> <span class="n">same</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">],</span>
+                <span class="s2">"reserved"</span><span class="p">:</span> <span class="n">reserved</span><span class="p">,</span>
+                <span class="s2">"refit"</span><span class="p">:</span> <span class="n">refit</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">subset</span><span class="p">,</span> <span class="s2">"fold"</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="s2">"| GRU: épocas"</span><span class="p">,</span> <span class="n">n_epochs</span><span class="p">,</span> <span class="s2">"| RMSE"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">refit</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"frente a"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">same</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">k</span><span class="p">,</span> <span class="s2">"value"</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+
+    <span class="n">early_stopping_check</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+    <span class="n">early_stopping_check</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">pu</span><span class="o">.</span><span class="n">RESULTS_DIR</span> <span class="o">/</span> <span class="s2">"early_stopping_check.csv"</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>FD001 fold 0 | GRU: épocas 14 | RMSE 12.06 frente a 11.48
+FD001 fold 1 | GRU: épocas 28 | RMSE 15.06 frente a 14.54
+FD001 fold 2 | GRU: épocas 22 | RMSE 14.35 frente a 13.94
+FD001 fold 3 | GRU: épocas 36 | RMSE 12.33 frente a 12.03
+FD001 fold 4 | GRU: épocas 29 | RMSE 12.52 frente a 12.39
+FD003 fold 0 | GRU: épocas 57 | RMSE 10.31 frente a 10.09
+FD003 fold 1 | GRU: épocas 42 | RMSE 12.83 frente a 12.68
+FD003 fold 2 | GRU: épocas 43 | RMSE 11.41 frente a 11.16
+FD003 fold 3 | GRU: épocas 18 | RMSE 11.72 frente a 10.11
+FD003 fold 4 | GRU: épocas 27 | RMSE 10.35 frente a 10.22
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=503341e4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Media entre folds de cada modelo. <code>diff</code> es la diferencia entre <code>refit</code> y <code>same</code>. Un valor positivo indica que el procedimiento actual es optimista. <code>worse_folds</code> es el número de folds en que <code>refit</code> es mayor que <code>same</code>.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=875e62fc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">check</span> <span class="o">=</span> <span class="n">early_stopping_check</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="n">check</span><span class="p">[</span><span class="s2">"diff"</span><span class="p">]</span> <span class="o">=</span> <span class="n">check</span><span class="p">[</span><span class="s2">"refit"</span><span class="p">]</span> <span class="o">-</span> <span class="n">check</span><span class="p">[</span><span class="s2">"same"</span><span class="p">]</span>
+<span class="n">check</span><span class="p">[</span><span class="s2">"worse"</span><span class="p">]</span> <span class="o">=</span> <span class="n">check</span><span class="p">[</span><span class="s2">"diff"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="p">(</span>
+    <span class="n">check</span><span class="o">.</span><span class="n">groupby</span><span class="p">([</span><span class="s2">"subset"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">],</span> <span class="n">sort</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="o">.</span><span class="n">agg</span><span class="p">(</span>
+        <span class="n">metric</span><span class="o">=</span><span class="p">(</span><span class="s2">"metric"</span><span class="p">,</span> <span class="s2">"first"</span><span class="p">),</span>
+        <span class="n">n_iter_same</span><span class="o">=</span><span class="p">(</span><span class="s2">"n_iter_same"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">n_iter_reserved</span><span class="o">=</span><span class="p">(</span><span class="s2">"n_iter_reserved"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">same</span><span class="o">=</span><span class="p">(</span><span class="s2">"same"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">reserved</span><span class="o">=</span><span class="p">(</span><span class="s2">"reserved"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">refit</span><span class="o">=</span><span class="p">(</span><span class="s2">"refit"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">diff</span><span class="o">=</span><span class="p">(</span><span class="s2">"diff"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">),</span>
+        <span class="n">worse_folds</span><span class="o">=</span><span class="p">(</span><span class="s2">"worse"</span><span class="p">,</span> <span class="s2">"sum"</span><span class="p">),</span>
+    <span class="p">)</span>
+    <span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[20]:</div>
+<div class="jp-RenderedHTMLCommon jp-RenderedHTML jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/html" tabindex="0">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+<thead>
+<tr style="text-align: right;">
+<th></th>
+<th></th>
+<th>metric</th>
+<th>n_iter_same</th>
+<th>n_iter_reserved</th>
+<th>same</th>
+<th>reserved</th>
+<th>refit</th>
+<th>diff</th>
+<th>worse_folds</th>
+</tr>
+<tr>
+<th>subset</th>
+<th>model</th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th rowspan="5" valign="top">FD001</th>
+<th>lgbm</th>
+<td>rmse</td>
+<td>182.0</td>
+<td>126.0</td>
+<td>12.963</td>
+<td>13.531</td>
+<td>13.044</td>
+<td>0.081</td>
+<td>5</td>
+</tr>
+<tr>
+<th>q05</th>
+<td>pinball</td>
+<td>252.8</td>
+<td>175.2</td>
+<td>1.359</td>
+<td>1.588</td>
+<td>1.605</td>
+<td>0.246</td>
+<td>5</td>
+</tr>
+<tr>
+<th>q50</th>
+<td>pinball</td>
+<td>291.6</td>
+<td>425.8</td>
+<td>4.801</td>
+<td>4.866</td>
+<td>4.810</td>
+<td>0.009</td>
+<td>3</td>
+</tr>
+<tr>
+<th>q95</th>
+<td>pinball</td>
+<td>159.0</td>
+<td>55.4</td>
+<td>2.138</td>
+<td>2.216</td>
+<td>2.145</td>
+<td>0.007</td>
+<td>2</td>
+</tr>
+<tr>
+<th>gru</th>
+<td>rmse</td>
+<td>26.6</td>
+<td>25.8</td>
+<td>12.876</td>
+<td>13.510</td>
+<td>13.263</td>
+<td>0.388</td>
+<td>5</td>
+</tr>
+<tr>
+<th rowspan="5" valign="top">FD003</th>
+<th>lgbm</th>
+<td>rmse</td>
+<td>229.6</td>
+<td>367.6</td>
+<td>11.439</td>
+<td>11.823</td>
+<td>11.507</td>
+<td>0.068</td>
+<td>5</td>
+</tr>
+<tr>
+<th>q05</th>
+<td>pinball</td>
+<td>297.6</td>
+<td>231.4</td>
+<td>1.076</td>
+<td>1.170</td>
+<td>1.134</td>
+<td>0.058</td>
+<td>5</td>
+</tr>
+<tr>
+<th>q50</th>
+<td>pinball</td>
+<td>382.4</td>
+<td>288.8</td>
+<td>3.549</td>
+<td>3.616</td>
+<td>3.570</td>
+<td>0.021</td>
+<td>4</td>
+</tr>
+<tr>
+<th>q95</th>
+<td>pinball</td>
+<td>45.4</td>
+<td>9.4</td>
+<td>1.725</td>
+<td>1.821</td>
+<td>1.794</td>
+<td>0.068</td>
+<td>2</td>
+</tr>
+<tr>
+<th>gru</th>
+<td>rmse</td>
+<td>36.6</td>
+<td>37.4</td>
+<td>10.854</td>
+<td>12.541</td>
+<td>11.322</td>
+<td>0.468</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f77d309">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Conclusiones (7)</strong></p>
+<ul>
+<li>Con la parada temprana sobre los motores reservados, el RMSE de validación de LightGBM sube de media 0,08 ciclos en FD001 y 0,07 en FD003, en los 5 folds. El número de árboles cambia bastante (126 frente a 182 en FD001 y 368 frente a 230 en FD003), pero el error apenas varía, así que LightGBM es poco sensible al número de árboles.</li>
+<li>El RMSE de la GRU sube de media 0,39 ciclos en FD001 y 0,47 en FD003, también en los 5 folds. En FD003, la mayor parte viene del fold 3, con 1,6 ciclos más. El número medio de épocas es parecido al actual, pero cambia mucho en algunos folds.</li>
+<li>Por tanto, el procedimiento actual es optimista en los dos modelos, pero de 5 a 7 veces más en la GRU. En los dos casos, el optimismo es menor que la variación del RMSE entre folds, cuya desviación típica es de 1 a 2 ciclos.</li>
+<li>Sin este optimismo, LightGBM tiene un RMSE de validación algo menor que la GRU en FD001 (13,04 frente a 13,26). En FD003, la ventaja de la GRU baja de 0,59 a 0,19 ciclos.</li>
+<li>En LightGBM cuantílico, el percentil 50 apenas cambia. La pérdida pinball del percentil 5, en cambio, aumenta un 18 % en FD001 y un 5 % en FD003, así que su cobertura de validación puede ser algo optimista. El percentil 95 cambia poco y sigue fijado en el límite en la mayoría de los folds.</li>
+<li>Entrenar solo con 64 motores (<code>reserved</code>) empeora el error más que la elección de las iteraciones en LightGBM y en la GRU de FD003. Por eso, la comparación se hace con los modelos entrenados de nuevo con los 80 motores (<code>refit</code>).</li>
+<li>La comprobación no mide el efecto de haber elegido los hiperparámetros con el mismo fold. El conjunto de prueba no interviene en ninguna de estas decisiones, así que los resultados de prueba no cambian.</li>
 </ul>
 </div>
 </div>

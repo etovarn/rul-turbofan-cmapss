@@ -2,7 +2,7 @@
 
 Código del Trabajo Final de Máster *Mantenimiento predictivo: estimación de la vida útil restante de motores turbofán a partir de datos de sensores*, del Máster en Ciencia de Datos de la Universitat Oberta de Catalunya (UOC). Autor: Eduardo Tovar Navarro.
 
-El trabajo estima la vida útil restante (RUL) de motores turbofán con los subconjuntos FD001 y FD003 de NASA C-MAPSS. Compara dos modelos base sencillos (la RUL media y una regla por ciclos), LightGBM y una red GRU con el mismo protocolo, que usa validación cruzada agrupada por motores y el conjunto de prueba una sola vez. Por último, traduce las estimaciones a una regla de mantenimiento.
+El trabajo estima la vida útil restante (RUL) de motores turbofán con los subconjuntos FD001 y FD003 de NASA C-MAPSS. Compara dos modelos base sencillos (la RUL media y una regla por ciclos), LightGBM y una red GRU con el mismo protocolo, que usa validación cruzada agrupada por motores y el conjunto de prueba una sola vez. Como referencia, también se prueban Ridge y Random Forest. Por último, traduce las estimaciones a una regla de mantenimiento.
 
 ## Estructura
 
@@ -63,6 +63,8 @@ Los notebooks se ejecutan en orden, desde la carpeta `notebooks/`. Cada uno lee 
 6. `06_analisis_complementarios.ipynb`
 
 Los modelos entrenados y los resultados de `03_modelado.ipynb` ya están en `resultados/`. Por tanto, para reproducir la evaluación basta con ejecutar `02_preparacion.ipynb` y después `04_evaluacion.ipynb`, `05_impacto.ipynb` y `06_analisis_complementarios.ipynb`.
+
+La ejecución completa tarda unas 4 horas en un portátil con un procesador Intel Core i7-12650H, sin GPU. La mayor parte corresponde a `03_modelado.ipynb` (unas 3 h 10 min) y a `06_analisis_complementarios.ipynb` (unos 35 min).
 
 ## Licencia
 
