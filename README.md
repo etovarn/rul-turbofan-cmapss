@@ -2,7 +2,7 @@
 
 Código del Trabajo Final de Máster *Mantenimiento predictivo: estimación de la vida útil restante de motores turbofán a partir de datos de sensores*, del Máster en Ciencia de Datos de la Universitat Oberta de Catalunya (UOC). Autor: Eduardo Tovar Navarro.
 
-El trabajo estima la vida útil restante (RUL) de motores turbofán con los subconjuntos FD001 y FD003 de NASA C-MAPSS. Compara dos modelos base sencillos (la RUL media y una regla por ciclos), LightGBM y una red GRU con el mismo protocolo, que usa validación cruzada agrupada por motores y el conjunto de prueba una sola vez. Como referencia, también se prueban Ridge y Random Forest. Por último, traduce las estimaciones a una regla de mantenimiento.
+El trabajo estima la vida útil restante (RUL) de motores turbofán con los subconjuntos FD001 y FD003 de NASA C-MAPSS. Compara dos modelos base sencillos (la RUL media y una regla por ciclos), LightGBM y una red GRU con el mismo protocolo, que usa validación cruzada agrupada por motores y reserva el conjunto de prueba para la evaluación. Como referencia, también se prueban Ridge y Random Forest. Por último, traduce las estimaciones a una regla de mantenimiento.
 
 ## Estructura
 
