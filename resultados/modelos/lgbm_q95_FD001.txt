@@ -41,7 +41,7 @@ parameters:
 [data_sample_strategy: bagging]
 [data: ]
 [valid: ]
-[num_iterations: 161]
+[num_iterations: 159]
 [learning_rate: 0.05]
 [num_leaves: 15]
 [num_threads: 10]
